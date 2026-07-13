@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Museum Anatomi FKKMK UGM — Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website resmi Museum Anatomi Fakultas Kedokteran, Kesehatan Masyarakat, dan
+Keperawatan (FKKMK), Universitas Gadjah Mada. Website ini menampilkan profil
+museum, koleksi spesimen anatomi, virtual tour 360°, informasi kunjungan, dan
+kontak.
 
-Currently, two official plugins are available:
+Website ini adalah **static site** (tanpa backend/database) — seluruh konten
+(teks, data koleksi, path gambar) disimpan langsung di dalam kode sumber
+(`src/data/`), bukan lewat CMS/admin panel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fitur
 
-## React Compiler
+- Profil & sejarah museum
+- Katalog koleksi spesimen anatomi beserta halaman detail per koleksi
+- Virtual tour 360° (foto panorama) menggunakan Photo Sphere Viewer
+- Informasi kunjungan dengan peta lokasi (Leaflet)
+- Halaman kontak
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tools & Teknologi
 
-## Expanding the ESLint configuration
+- **React 19** + **TypeScript** — UI
+- **Vite** — build tool & dev server
+- **React Router** — routing antar halaman
+- **Tailwind CSS** — styling
+- **@photo-sphere-viewer/core** — viewer foto 360°/panorama
+- **Leaflet** + **react-leaflet** — peta lokasi museum
+- **lucide-react** — ikon
+- **ESLint** — linting
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Menjalankan Project di Lokal
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prasyarat
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- [Node.js](https://nodejs.org/) versi 20 ke atas
+- npm (sudah termasuk saat instal Node.js)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Langkah-langkah
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Clone repo ini:
+   ```bash
+   git clone https://github.com/alisharizkita/Website-Museum-Anatomi-FKKMK-UGM.git
+   cd Website-Museum-Anatomi-FKKMK-UGM
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3. Jalankan development server:
+   ```bash
+   npm run dev
+   ```
+   Buka `http://localhost:5173` di browser.
+
+### Perintah lain yang tersedia
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Menjalankan development server dengan hot-reload |
+| `npm run build` | Build production ke folder `dist/` |
+| `npm run preview` | Menjalankan preview lokal dari hasil `npm run build` |
+| `npm run lint` | Menjalankan ESLint untuk cek kualitas kode |
+
+## Struktur Konten
+
+Kalau ingin mengubah isi/konten website (bukan tampilan), file yang relevan:
+
+- `src/data/collections.ts` — data koleksi museum
+- `src/data/siteImages.ts` — path gambar tiap halaman
+- `src/pages/` — isi teks tiap halaman
+- `public/images/`, `public/panoramas/` — file gambar & foto 360°
+
+Setelah mengubah konten, jalankan `npm run build` untuk menghasilkan versi
+production terbaru di folder `dist/`, yang kemudian di-deploy ke server
+hosting.
